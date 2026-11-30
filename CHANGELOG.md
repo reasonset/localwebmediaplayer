@@ -1,5 +1,9 @@
 # Version 2
 
+## v2.6.0 (2026-12-01)
+
+* Moved the external player settings to the client side
+
 ## v2.5.0 (2026-10-22)
 
 * Compare numeric elements in file name as number

@@ -189,11 +189,10 @@ Fallback files are loaded even if `report_decode_error` is disabled.
 
 # Video Player / Audio Player with Library
 
-By changing the `videoplayer` value in `config.rb`, you can replace the plain `video` element with a video player that uses a library.
+In the client settings, the video and audio players can use external libraries.
+Client settings are stored in the browser's localStorage, and you must reload the page for these settings to take effect.
 
-Similarly, by configuring the `audioplayer` property, you can set the system to use the audio player functionality of the video player library instead of the plain `audio` element.
-
-Since the library is loaded dynamically, leaving this value at its default setting will prevent the external library from being loaded.
+Libraries are loaded dynamically via a CDN. If no external libraries are specified, the code uses raw `video` and `audio` elements, and no third-party libraries are loaded.
 
 ## vidstack
 
@@ -226,9 +225,13 @@ Plyr has other issues as well, so it may no longer be supported in the future.
 
 Use Fluid Player. The library is loaded from a CDN.
 
-Since Fluid Player does not provide an interface for use in place of the `audio` element, you cannot specify `fluid` as the value for `audioplayer`.
+Since Fluid Player does not provide an interface for use in place of the `audio` element, you cannot specify `fluid` as the value for audio player.
 
-Fluid Player ensures that even landscape-oriented videos maintain their maximum height (70vh). This is a known issue, but since fixing it could cause the video to be cut off depending on the video and viewport sizes, there are no plans to fix it.
+Fluid Player ensures that even landscape-oriented videos maintain their maximum height (`70vh`). This is a known issue, but since fixing it could cause the video to be cut off depending on the video and viewport sizes, there are no plans to fix it.
+
+## videojs
+
+Use videojs. The library is loaded from a CDN.
 
 # Manual Deployment of the Web Application
 

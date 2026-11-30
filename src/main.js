@@ -2,6 +2,8 @@ import { http } from '/httpclient.mjs'
 import { audio_error_handler } from './audio-error-handler.js'
 import { msg_show } from './msgwindow.js'
 import { currentState } from './current_state.js'
+import { mediaElement } from './mediaelement.js'
+import { LocalSettings } from './settings.js'
 
 const mediaURI = function (path) {
   const origin = "/media/" + path.split("/").map(encodeURIComponent).join("/")
@@ -46,63 +48,6 @@ const thumbnailObserver = new IntersectionObserver((entries, observer) => {
 const setupSystemInfo = function(env) {
   currentState.systemInfo = env
   document.title = env.server_name + " - Local Web Media Player"
-
-  // Video Player setup
-  switch (env.videoplayer) {
-    case "vidstack":
-      import("/videoplayer-vidstack.js").then(mod => {
-        create_videoelem = mod.create_videoelem_vidstack
-      })
-      break
-    case "vlitejs":
-      import("/videoplayer-vlitejs.js").then(mod => {
-        create_videoelem = mod.create_videoelem_vlitejs
-      })
-      break
-    case "plyr":
-      import("/videoplayer-plyr.js").then(mod => {
-        create_videoelem = mod.create_videoelem_plyr
-      })
-      break
-    case "fluid":
-      import("/videoplayer-fluid.js").then(mod => {
-        create_videoelem = mod.create_videoelem_fluid
-      })
-      break
-    case 'videojs':
-      import("/videoplayer-videojs.js").then(mod => {
-        create_videoelem = mod.create_videoelem_videojs
-      })
-      break
-    default:
-      void 0
-  }
-
-  // Audio Player setup
-  switch (env.audioplayer) {
-    case "vidstack":
-      import("/videoplayer-vidstack.js").then(mod => {
-        create_audioelem = mod.create_audioelem_vidstack
-      })
-      break
-    case "vlitejs":
-      import("/videoplayer-vlitejs.js").then(mod => {
-        create_audioelem = mod.create_audioelem_vlitejs
-      })
-      break
-    case "plyr":
-      import("/videoplayer-plyr.js").then(mod => {
-        create_audioelem = mod.create_audioelem_plyr
-      })
-      break
-    case "videojs":
-      import("/videoplayer-videojs.js").then(mod => {
-        create_audioelem = mod.create_audioelem_videojs
-      })
-      break
-    default:
-      void 0
-  }
 
   // Get transcode data list
   getTranscodeInfo()
@@ -258,45 +203,6 @@ const get_type_from_ext = function(path) {
   }
 }
 
-const create_videoelem_vanilla = function(src, tags=null) {
-  const media_div = document.createElement("video")
-  media_div.id = "MediaPlayer"
-  media_div.classList.add("video_player_box")
-  media_div.src = src
-  media_div.controls = true
-  media_div.preload = "auto"
-  media_div.autoplay = true
-  media_div.letsPlay = media_div.play
-  media_div.handlePlay = media_div.play
-  media_div.handlePause = media_div.pause
-  media_div.updateSrc = (src, tags) => { media_div.src = src }
-  media_div.call_ended = callback => {
-    media_div.addEventListener("ended", callback)
-  }
-  return media_div
-}
-
-const create_audioelem_vanilla = function(src, tags=null) {
-  const media_div = document.createElement("audio")
-  media_div.id = "MediaPlayer"
-  media_div.src = src
-  media_div.controls = true
-  media_div.preload = "auto"
-  media_div.autoplay = true
-  media_div.letsPlay = media_div.play
-  media_div.handlePlay = media_div.play
-  media_div.handlePause = media_div.pause
-  media_div.updateSrc = (src, tags) => { media_div.src = src }
-  media_div.addEventListener("error", audio_error_handler)
-  media_div.call_ended = callback => {
-    media_div.addEventListener("ended", callback)
-  }
-  return media_div
-}
-
-var create_videoelem = create_videoelem_vanilla
-var create_audioelem = create_audioelem_vanilla
-
 const update_trackcontrol = function() {
   navigator.mediaSession?.setActionHandler('nexttrack', (currentState.playlist[currentState.playlist_index + 1]) ? (e => {
     playlist_next()
@@ -390,10 +296,10 @@ const load_player = function(playlist_item, options={}) {
     media_div = document.getElementById("MediaPlayer")
   } else {
     if (type === "music") {
-      media_div = create_audioelem(mediaURI(playlist_item.path), currentState.metadata[playlist_item.path]?.tags)
+      media_div = mediaElement.createAudioElement(mediaURI(playlist_item.path), currentState.metadata[playlist_item.path]?.tags)
       // media_div.autoplay = "autoplay"
     } else if (type === "video") {
-      media_div = create_videoelem(mediaURI(playlist_item.path), currentState.metadata[playlist_item.path]?.tags)
+      media_div = mediaElement.createVideoElement(mediaURI(playlist_item.path), currentState.metadata[playlist_item.path]?.tags)
       // media_div.autoplay = "autoplay"
     }
   }
@@ -922,11 +828,11 @@ const hide_progress = function() {
   pb.style.display = "none"
 }
 
-
 /**
  * Load initial location.
  */
 const app_initialize = async () => {
+  LocalSettings.load()
   let initial_path = window.location.search.replace(/^\?/, "") || ""
   initial_path = decodeURIComponent(initial_path)
   history.replaceState({
