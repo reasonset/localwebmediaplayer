@@ -151,6 +151,7 @@ body {
 
 #MsgBox {
   position: fixed;
+  z-index: 65000;
   bottom: 10px;
   right: 10px;
   padding: 0.55em;
@@ -190,7 +191,7 @@ body {
   max-height: 40vh;
 }
 
-#TextViewerBox {
+#TextViewerBox, #SettingsBox {
   display: none;
   position: fixed;
   top: 0px;
@@ -202,13 +203,13 @@ body {
   grid-template-rows: 42px 1fr;
 }
 
-#TextViewerCloseBox {
+#TextViewerCloseBox, #SettingsCloseBox {
   background-color: #fff;
   text-align: center;
   padding-top: 2px;
 }
 
-#TextViewerCloseBtn {
+#TextViewerCloseBtn, #SettingsCloseBtn {
   font-size: 24px;
   background-color: #fff;
   border: 3px solid #5e8dcf;
@@ -339,6 +340,11 @@ body {
   color: #fff;
   opacity: 0;
   animation: fadeIn 0.4s ease-out forwards;
+}
+
+#SettingsBox {
+  z-index: 30000;
+  background-color: #fffffff0;
 }
 
 @keyframes fadeIn {

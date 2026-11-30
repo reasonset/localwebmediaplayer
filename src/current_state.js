@@ -21,6 +21,7 @@ const currentState = {
   },
   currentView: null,
   systemInfo: null,
+  LocalSettings: {},
   metadata: {},
   transcode: {},
   player_exist: false

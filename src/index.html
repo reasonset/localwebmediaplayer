@@ -21,6 +21,7 @@
           <div class="ctlbtn" id="PlayAllVideos"><img src="/img/video.svg" /><span class="ctlbtnlabel"> Play Video</span></div>
           <div class="ctlbtn" id="ShowPlayer"><img src="/img/play.svg" /><span class="ctlbtnlabel"> Show Player</span></div>
           <div class="ctlbtn" id="BookReader"><img src="/img/book-open.svg" /><span class="ctlbtnlabel"> Book Reader</span></div>
+          <div class="ctlbtn" id="OpenSettings"><img src="/img/settings.svg" /><span class="ctlbtnlabel"> Settings</span></div>
         </div>
       </div>
       <div id="FileList">
@@ -66,6 +67,31 @@
     <div id="MsgBox" class="msghide">Msg</div>
     <div id="ProgressWrapper" style="display: none;">
       <div id="NowLoading"><span class="loading_text">Now Loading</span></div>
+    </div>
+    <div id="SettingsBox">
+      <div id="SettingsCloseBox"><button id="SettingsCloseBtn"><img src="/img/x-circle.svg" /></button></div>
+      <div>
+        <fieldset>
+          <legend>Player Library</legend>
+          <p>Reload required.</p>
+          <label>Video Player: <select id="SettingsOptVideoPlayer">
+            <option value="default">Default</option>
+            <option value="vidstack">Vidstack</option>
+            <option value="vlitejs">vlitejs</option>
+            <option value="plyr">Plyr</option>
+            <option value="fluid">Fluid Player</option>
+            <option value="videojs">videojs</option>
+          </select></label><br />
+          <label>Audio Player: <select id="SettingsOptAudioPlayer">
+            <option value="default">Default</option>
+            <option value="vidstack">Vidstack</option>
+            <option value="vlitejs">vlitejs</option>
+            <option value="plyr">Plyr</option>
+            <option value="videojs">videojs</option>
+          </select></label><br />
+        </fieldset>
+        <button id="SettingsSaveBtn">Save</button>
+      </div>
     </div>
   </body>
 </html>

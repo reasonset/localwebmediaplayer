@@ -29,8 +29,6 @@ unless spec
   abort "Profile #{profile} is not defined."
 end
 
-spec["videoplayer"] ||= config["videoplayer"] || "default"
-spec["audioplayer"] ||= config["audioplayer"] || "default"
 spec["media"] or abort "Key 'media' is not found."
 spec["media_root"] = spec["media"].sub(%r:/$:, "") + "/"
 spec["data_root"] or abort "Key 'data_root' is not found."
