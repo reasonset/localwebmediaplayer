@@ -209,9 +209,7 @@ Use vLiteJS. The library is loaded from a CDN.
 
 The volume bar and hotkey plugins are enabled.
 
-vLiteJS is more likely than other players to have issues with autoplay.
-
-Media key controls for play and pause are disabled in vLiteJS. This is because enabling them causes the player to malfunction and triggers other issues.
+Playback waits for vLiteJS to be ready. Native play and pause events keep the player UI and internal state synchronized, including when using media keys.
 
 ## plyr
 

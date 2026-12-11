@@ -732,7 +732,7 @@ const bookreader = {
     container.className = "book-spread"
 
     const wrapper = document.createElement("div")
-    wrapper.className = "book-spread-wrapper"
+    wrapper.className = "book-spread-wrapper book-wrapper"
     wrapper.style.flexDirection = currentState.bookreader.rtl ? "row-reverse" : "row"
 
     img1.style = ""
@@ -754,9 +754,13 @@ const bookreader = {
 
     img.decode().then(() => {
       container.replaceChildren()
-      container.className = ""
+      container.className = "book-single"
   
-      container.appendChild(img)
+      const wrapper = document.createElement("div")
+      wrapper.className = "book-single-wrapper book-wrapper"
+
+      wrapper.appendChild(img)
+      container.appendChild(wrapper)
   
       currentState.bookreader.page = page
       pagenum.value = page + 1
