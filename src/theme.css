@@ -306,14 +306,14 @@ body {
   object-fit: contain;
 }
 
-.book-spread-wrapper {
+.book-wrapper {
   display: flex;
   height: 100%;
   max-width: 100%;
   justify-content: center;
 }
 
-.book-spread-wrapper img {
+.book-wrapper img {
   height: 100%;
   width: auto;
   min-width: 0;
