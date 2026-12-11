@@ -1,8 +1,9 @@
 # Version 2
 
-## v2.6.1 (2026-12-02)
+## v2.6.1 (2026-12-11)
 
 * Fix: (Book reader) Maximum size image on single page view
+* Fix: vLiteJS autoplay problems
 
 ## v2.6.0 (2026-12-01)
 
