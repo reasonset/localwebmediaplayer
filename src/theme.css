@@ -191,7 +191,7 @@ body {
   max-height: 40vh;
 }
 
-#TextViewerBox, #SettingsBox {
+#TextViewerBox, #SettingsBox, #FilterBox {
   display: none;
   position: fixed;
   top: 0px;
@@ -203,13 +203,13 @@ body {
   grid-template-rows: 42px 1fr;
 }
 
-#TextViewerCloseBox, #SettingsCloseBox {
+ .faced_button_box {
   background-color: #fff;
   text-align: center;
   padding-top: 2px;
 }
 
-#TextViewerCloseBtn, #SettingsCloseBtn {
+.faced_button {
   font-size: 24px;
   background-color: #fff;
   border: 3px solid #5e8dcf;
@@ -344,6 +344,11 @@ body {
 
 #SettingsBox {
   z-index: 30000;
+  background-color: #fffffff0;
+}
+
+#FilterBox {
+  z-index: 29000;
   background-color: #fffffff0;
 }
 

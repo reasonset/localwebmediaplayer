@@ -1,5 +1,10 @@
 # Version 2
 
+## v2.7.0 (2026-12-21)
+
+* Add browser file filter
+* Refactoring
+
 ## v2.6.1 (2026-12-11)
 
 * Fix: (Book reader) Maximum size image on single page view
