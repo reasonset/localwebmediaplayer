@@ -229,7 +229,7 @@ const bookreader = {
 
     if (page < 0) { page = 0 }
 
-    currentState.force_single = false
+    currentState.bookreader.force_single = false
     if (currentState.bookreader.spread) {
       this.draw_page_spread({pagenum, container, page})
     } else {
