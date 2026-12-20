@@ -1,6 +1,9 @@
 import { http } from '/httpclient.mjs'
 import { currentState } from './current_state.js'
 import { msg_show } from './msgwindow.js'
+import { imgView } from './imgview.js'
+import { textView } from './textview.js'
+import { mediaPlayer } from './mediaplayer.js'
 
 // Compare numeric elements in file name as number like Nemo
 // e.g. ["foo15", "foo100", "foo4"].sort(sortFiles) => foo4, foo15, foo100
@@ -56,6 +59,30 @@ const getTranscodeInfo = async function() {
     currentState.transcode = result
   } catch(e) {
     void 0
+  }
+}
+
+const file_click = async function(target, type) {
+  if (type === "list") {
+    await mediaPlayer.set_playlist(null, target.playlist)
+    mediaPlayer.load_player(currentState.playlist[0])
+    mediaPlayer.switch_player_with_state()
+  } else {
+    single_play(target.dataset.filePath, type)
+  }
+}
+
+const single_play = async function(path, type) {
+  if (type === "image") {
+    imgView.show_imgview_with_state(path)
+  } else if (type === "plain") {
+    textView.show_textview_with_state(path)
+  } else if (type === "external-link") {
+    open(mediaURI(path))
+  } else if (type === "music" || type === "video") {
+    await mediaPlayer.set_playlist(type, [path])
+    mediaPlayer.load_player(currentState.playlist[0])
+    mediaPlayer.switch_player_with_state()
   }
 }
 

@@ -62,7 +62,7 @@
       <div id="BookReaderImages"></div>
     </div>
     <div id="TextViewerBox">
-      <div id="TextViewerCloseBox"><button id="TextViewerCloseBtn"><img src="/img/x-circle.svg" /></button></div>
+      <div id="TextViewerCloseBox" class="faced_button_box"><button id="TextViewerCloseBtn" class="faced_button"><img src="/img/x-circle.svg" /></button></div>
       <textarea id="TextViewer" readonly="readonly"></textarea>
     </div>
     <div id="MsgBox" class="msghide">Msg</div>
@@ -70,7 +70,7 @@
       <div id="NowLoading"><span class="loading_text">Now Loading</span></div>
     </div>
     <div id="SettingsBox">
-      <div id="SettingsCloseBox"><button id="SettingsCloseBtn"><img src="/img/x-circle.svg" /></button></div>
+      <div id="SettingsCloseBox" class="faced_button_box"><button id="SettingsCloseBtn" class="faced_button"><img src="/img/x-circle.svg" /></button></div>
       <div>
         <fieldset>
           <legend>Player Library</legend>
@@ -93,6 +93,20 @@
         </fieldset>
         <button id="SettingsSaveBtn">Save</button>
       </div>
+    </div>
+    <div id="FilterBox">
+      <div id="FilterCloseBox" class="faced_button_box"><button id="FilterCloseBtn" class="faced_button"><img src="/img/x-circle.svg" /></button></div>
+      <form id="FilterForm">
+        <fieldset>
+          <legend>Filter</legend>
+          <label>File name: <input type="text" id="FilterCondName" /></label><br />
+          <label>Extensions: <input type="text" id="FilterCondExts" /></label><br />
+          <label>Prefixes: <input type="text" id="FilterCondPrefix" /></label><br />
+        </fieldset>
+        <input type="reset" />
+        <button id="FilterCancel">Cancel</button>
+        <button id="FilterSave">Save</button>
+      </form>
     </div>
   </body>
 </html>

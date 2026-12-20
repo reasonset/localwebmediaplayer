@@ -1,6 +1,10 @@
 import { currentState } from './current_state.js'
 import { msg_show } from './msgwindow.js'
-import { mediaURI } from './utils.js'
+import { 
+  mediaURI,
+  show_progress,
+  hide_progress
+} from './utils.js'
 
 const bookreader = {
   prefetch_once(prefetch_offset_begin, prefetch_offset_end) {
