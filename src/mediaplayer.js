@@ -5,7 +5,8 @@ import { http } from '/httpclient.mjs'
 import { 
   mediaURI,
   show_progress,
-  hide_progress
+  hide_progress,
+  get_type_from_ext
 } from './utils.js'
 
 const update_trackcontrol = function() {

@@ -1,5 +1,9 @@
 # Version 2
 
+## v2.7.1 (2026-12-28)
+
+* Fix bug: (Filaed to load playlist)
+
 ## v2.7.0 (2026-12-21)
 
 * Add browser file filter
